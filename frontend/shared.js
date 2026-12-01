@@ -595,6 +595,13 @@ async function api(path, opts = {}) {
     credentials: 'include',
     headers,
   });
+  const method = String(opts.method || 'GET').toUpperCase();
+  if (response.ok && method !== 'GET' &&
+      typeof isHistoryViewVisible === 'function' &&
+      isHistoryViewVisible() &&
+      typeof refreshLatestHistory === 'function') {
+    refreshLatestHistory();
+  }
   if (response.status === 401 && path.startsWith('/api/')) showSignIn();
   return response;
 }
