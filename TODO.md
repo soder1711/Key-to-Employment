@@ -34,7 +34,7 @@ Requirements include:
 Teams must follow good programming practices throughout the project.
 
 * Code must be professionally documented and commented where appropriate.
-* The application must be published and accessible on the internet.
+- [x] The application must be published and accessible on the internet.
 
 Suitable hosting options may include:
 
@@ -48,8 +48,8 @@ The project must include automated testing.
 
 At minimum, the application must contain:
 
-* **5 integration tests**
-* **5 end-to-end (E2E) tests**
+- [x] **5 integration tests** — 5 Worker HTTP/session integration tests are in `worker/tests/integration.test.mjs`.
+- [x] **5 end-to-end (E2E) tests** — 5 Chromium browser tests are in `frontend/tests/e2e/app.spec.mjs`.
 
 ---
 

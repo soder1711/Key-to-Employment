@@ -1,0 +1,11 @@
+{
+  "name": "key-to-employment",
+  "private": true,
+  "scripts": {
+    "test": "node --experimental-default-type=module --test worker/tests/*.test.mjs && node --test frontend/tests/timetable.test.mjs",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0"
+  }
+}

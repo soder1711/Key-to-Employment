@@ -273,8 +273,8 @@ async function confirmRecurringRuleConflict(candidate, excludedSeriesId = null) 
   await loadRecurringEntries();
   const employeeId = Number(candidate.employeeId ?? candidate.employee_id);
   const weekday = Number(candidate.weekday);
-  const candidateStart = candidate.occurrenceDate || candidate.effectiveFrom || candidate.startDate || todayISO();
-  const candidateEnd = candidate.occurrenceDate || candidate.endDate || '9999-12-31';
+  const candidateDateStart = candidate.occurrenceDate || candidate.effectiveFrom || candidate.startDate || todayISO();
+  const candidateDateEnd = candidate.occurrenceDate || candidate.endDate || '9999-12-31';
   const startTime = candidate.startTime ?? candidate.start_time;
   const endTime = candidate.endTime ?? candidate.end_time;
   const conflict = recurringEntries.find(entry => {
@@ -282,7 +282,7 @@ async function confirmRecurringRuleConflict(candidate, excludedSeriesId = null) 
         Number(entry.employee_id) !== employeeId || Number(entry.weekday) !== weekday) return false;
     const entryStart = [entry.start_date, entry.effective_from].filter(Boolean).sort().at(-1);
     const entryEnd = entry.end_date || '9999-12-31';
-    const datesOverlap = candidateStart <= entryEnd && entryStart <= candidateEnd;
+    const datesOverlap = candidateDateStart <= entryEnd && entryStart <= candidateDateEnd;
     if (!datesOverlap) return false;
     const otherStart = entry.start_time;
     const otherEnd = entry.end_time;

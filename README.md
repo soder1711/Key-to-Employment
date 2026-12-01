@@ -111,13 +111,15 @@ For a manual Worker deployment, run `wrangler deploy --config wrangler.toml` fro
 
 ## Validation
 
-There is no package manifest, build step, or linter. The monthly-summary aggregation tests use Node's built-in test runner. Before submitting changes:
+There is no framework or build step for the frontend. Node's built-in test runner covers Worker and frontend logic, while Playwright covers browser behavior. Before submitting changes:
 
 - Run `node --experimental-default-type=module --test worker/tests/monthly-summary.test.mjs`.
 - Run `node --experimental-default-type=module --test worker/tests/report-management.test.mjs` for quarterly reports, programme edits, and overnight-session validation.
 - Run `node --experimental-default-type=module --test worker/tests/recurrence.test.mjs worker/tests/schedule-edits.test.mjs worker/tests/occurrence-assignments.test.mjs` for recurrence and assignment regressions.
 - Worker CI initializes an isolated Wrangler local D1, verifies legacy migration 007, then applies migration 008 and asserts that stored session and exception assignments are preserved as occurrence links. The Worker deployment waits for these tests to pass.
 - Run `node --test frontend/tests/timetable.test.mjs` for timetable grouping, mode gating, and change-dialog behavior.
+- Run `npm test` for the Worker and frontend test suites.
+- Run `npm run test:e2e` for the 5 Playwright browser tests.
 - Run `node --check` on changed JavaScript files.
 - Review API routes and database bindings manually.
 - Smoke-test the localhost demo and, when available, authenticated behavior in a browser.
