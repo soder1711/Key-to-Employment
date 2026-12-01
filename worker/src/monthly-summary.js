@@ -50,17 +50,20 @@ export function aggregateMonthlyRows(rows) {
     if (row.session_id == null) continue;
     const points = Number(row.points);
     const sessionPoints = Number.isFinite(points) ? points : 0;
+    const creditedPoints = Number(row.gender_check) === 1 && row.employee_gender === 'female'
+      ? sessionPoints - 2
+      : sessionPoints;
     summary.total_sessions++;
-    if (row.status !== 'cancelled') summary.potential_points += sessionPoints;
+    if (row.status !== 'cancelled') summary.potential_points += creditedPoints;
     if (row.status === 'scheduled') summary.scheduled_sessions++;
     if (row.status !== 'completed') continue;
 
     summary.completed_sessions++;
-    summary.completed_points += sessionPoints;
+    summary.completed_points += creditedPoints;
     const day = Number(String(row.session_date || '').slice(8, 10));
     const interval = INTERVALS.find(period => day >= period.start && day <= period.end);
     if (interval) {
-      summary[interval.points] += sessionPoints;
+      summary[interval.points] += creditedPoints;
       summary[interval.count]++;
     }
   }

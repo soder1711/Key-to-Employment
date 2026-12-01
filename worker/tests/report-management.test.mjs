@@ -72,7 +72,8 @@ test('editing programme defaults updates only the programme record', async () =>
             return {
               first: async () => ({
                 program_id: 4, code: 'NEWS', name: 'Old name', category: 'news',
-                default_points: 1, default_start: '09:00', default_end: '10:00',
+                default_points: 1, gender_check: 1,
+                default_start: '09:00', default_end: '10:00',
                 is_active: 1,
               }),
               run: async () => ({ success: true }),
@@ -88,7 +89,7 @@ test('editing programme defaults updates only the programme record', async () =>
   );
   assert.equal(response.status, 200);
   const update = statements.find(statement => statement.sql.includes('UPDATE programs'));
-  assert.deepEqual(update.bindings, ['Updated name', 2.5, '22:00', '01:00', 4]);
+  assert.deepEqual(update.bindings, ['Updated name', 2.5, 1, '22:00', '01:00', 4]);
   assert.ok(statements.every(statement => !statement.sql.includes('UPDATE schedule_sessions')));
 });
 

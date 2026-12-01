@@ -663,7 +663,9 @@ document.getElementById('program-submit').addEventListener('click', async (e) =>
       method: 'POST',
       body: JSON.stringify({
         ...(isEditing ? { programId: editingProgramId } : { code, category }),
-        name, defaultPoints, defaultStart, defaultEnd,
+        name, defaultPoints,
+        genderCheck: document.getElementById('program-gender-check').checked,
+        defaultStart, defaultEnd,
       }),
     });
     if (!res.ok) {

@@ -29,6 +29,7 @@ export async function handleAdminListPrograms(env, session) {
  * @apiBody {String} name Task name, up to 120 characters.
  * @apiBody {String} [category=general] Category, up to 32 characters.
  * @apiBody {Number} [defaultPoints=1] Default points from 0 to 100.
+ * @apiBody {Boolean} [genderCheck=false] Deduct 2 points for female employees.
  * @apiBody {String} [defaultStart] Default start time in HH:MM format.
  * @apiBody {String} [defaultEnd] Default end time in HH:MM format.
  * @apiSuccess {Object} program Created task type.
@@ -49,6 +50,7 @@ export async function handleAdminCreateProgram(env, session, body) {
     ? body.category.trim()
     : 'general';
   const defaultPoints = Number(body.defaultPoints ?? 1);
+  const genderCheck = body.genderCheck ?? false;
   const defaultStart = body.defaultStart || null;
   const defaultEnd = body.defaultEnd || null;
   const validTime = value => value === null ||
@@ -57,7 +59,7 @@ export async function handleAdminCreateProgram(env, session, body) {
 
   if (!code || code.length > 16 || !name || name.length > 120 ||
       category.length > 32 || !Number.isFinite(defaultPoints) ||
-      defaultPoints < 0 || defaultPoints > 100 ||
+      defaultPoints < 0 || defaultPoints > 100 || typeof genderCheck !== 'boolean' ||
       !validTime(defaultStart) || !validTime(defaultEnd) ||
       (defaultStart && defaultEnd && defaultStart === defaultEnd)) {
     return new Response('Invalid task type', { status: 400 });
@@ -67,7 +69,7 @@ export async function handleAdminCreateProgram(env, session, body) {
   }
 
   const result = await createProgram(env.DB, {
-    code, name, category, defaultPoints, defaultStart, defaultEnd,
+    code, name, category, defaultPoints, genderCheck, defaultStart, defaultEnd,
   });
   const program = await getProgramById(env.DB, result.meta.last_row_id);
   await logScheduleHistory(
@@ -83,6 +85,7 @@ export async function handleAdminUpdateProgram(env, session, body) {
   const programId = Number(body?.programId);
   const name = typeof body?.name === 'string' ? body.name.trim() : '';
   const defaultPoints = Number(body?.defaultPoints);
+  const genderCheck = body?.genderCheck;
   const defaultStart = body?.defaultStart || null;
   const defaultEnd = body?.defaultEnd || null;
   const validTime = value => value === null ||
@@ -91,13 +94,18 @@ export async function handleAdminUpdateProgram(env, session, body) {
   if (!Number.isSafeInteger(programId) || programId < 1 ||
       !name || name.length > 120 || !Number.isFinite(defaultPoints) ||
       defaultPoints < 0 || defaultPoints > 100 ||
+      (genderCheck !== undefined && typeof genderCheck !== 'boolean') ||
       !validTime(defaultStart) || !validTime(defaultEnd) ||
       (defaultStart && defaultEnd && defaultStart === defaultEnd)) {
     return new Response('Invalid programme defaults', { status: 400 });
   }
   const before = await getProgramById(env.DB, programId);
   if (!before) return new Response('Programme not found', { status: 404 });
-  await updateProgram(env.DB, programId, { name, defaultPoints, defaultStart, defaultEnd });
+  await updateProgram(env.DB, programId, {
+    name, defaultPoints,
+    genderCheck: genderCheck ?? Boolean(before.gender_check),
+    defaultStart, defaultEnd,
+  });
   const program = await getProgramById(env.DB, programId);
   await logScheduleHistory(
     env.DB, session.email, 'update', 'programme', programId,

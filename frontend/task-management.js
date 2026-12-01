@@ -74,6 +74,7 @@ function cancelProgramEdit() {
   ['program-code', 'program-name', 'program-category'].forEach(id =>
     document.getElementById(id).value = '');
   document.getElementById('program-points').value = '1';
+  document.getElementById('program-gender-check').checked = false;
   document.getElementById('program-start').value = '';
   document.getElementById('program-end').value = '';
 }
@@ -91,6 +92,7 @@ function beginProgramEdit(programId) {
   document.getElementById('program-category').disabled = true;
   document.getElementById('program-name').value = program.name;
   document.getElementById('program-points').value = program.default_points;
+  document.getElementById('program-gender-check').checked = Number(program.gender_check) === 1;
   document.getElementById('program-start').value = program.default_start || '';
   document.getElementById('program-end').value = program.default_end || '';
   document.getElementById('program-error').style.display = 'none';

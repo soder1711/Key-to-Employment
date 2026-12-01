@@ -4,10 +4,10 @@ import { getScheduleBetween } from './schedule-queries.js';
 export async function getMonthlySummary(db, year, month, employeeId = null) {
   const { start, end } = monthlyDateRange(year, month);
   const sql = `
-    SELECT e.employee_id, e.first_name, e.last_name, e.email,
+    SELECT e.employee_id, e.first_name, e.last_name, e.email, e.gender AS employee_gender,
            mt.target_points AS target_points,
            CASE WHEN mt.employee_id IS NULL THEN 0 ELSE 1 END AS target_is_override,
-           s.session_id, s.session_date, s.status, s.points
+           s.session_id, s.session_date, s.status, s.points, p.gender_check
     FROM employees e
     LEFT JOIN schedule_sessions s
       ON s.session_date >= ? AND s.session_date <= ? AND s.recurring_series_id IS NULL
@@ -15,6 +15,7 @@ export async function getMonthlySummary(db, year, month, employeeId = null) {
        SELECT 1 FROM schedule_occurrence_assignments oa
        WHERE oa.session_id = s.session_id AND oa.employee_id = e.employee_id
      ))
+    LEFT JOIN programs p ON p.program_id = s.program_id
     LEFT JOIN monthly_targets mt
       ON mt.employee_id = e.employee_id AND mt.year = ? AND mt.month = ?
     WHERE 1 = 1
@@ -38,6 +39,7 @@ export async function getMonthlySummary(db, year, month, employeeId = null) {
       first_name: person.first_name,
       last_name: person.last_name,
       email: person.email,
+      employee_gender: person.gender,
       target_points: target?.target_points ?? null,
       target_is_override: target?.target_is_override ?? 0,
     };

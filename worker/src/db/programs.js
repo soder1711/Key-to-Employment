@@ -1,6 +1,6 @@
 export async function getPrograms(db) {
   const { results } = await db.prepare(
-    `SELECT program_id, code, name, category, default_points, default_start, default_end
+    `SELECT program_id, code, name, category, default_points, gender_check, default_start, default_end
      FROM programs WHERE is_active = 1 ORDER BY category, name`
   ).all();
   return results;
@@ -10,7 +10,7 @@ export async function getPrograms(db) {
 
 export async function getAllPrograms(db) {
   const { results } = await db.prepare(
-    `SELECT program_id, code, name, category, default_points, default_start, default_end, is_active
+    `SELECT program_id, code, name, category, default_points, gender_check, default_start, default_end, is_active
      FROM programs ORDER BY is_active DESC, category, name`
   ).all();
   return results;
@@ -18,7 +18,7 @@ export async function getAllPrograms(db) {
 
 export async function getProgramById(db, programId) {
   return await db.prepare(
-    `SELECT program_id, code, name, category, default_points, default_start, default_end, is_active
+    `SELECT program_id, code, name, category, default_points, gender_check, default_start, default_end, is_active
      FROM programs WHERE program_id = ? LIMIT 1`
   ).bind(programId).first();
 }
@@ -32,18 +32,19 @@ export async function getProgramByCode(db, code) {
 export async function createProgram(db, p) {
   return await db.prepare(
     `INSERT INTO programs
-       (code, name, category, default_points, default_start, default_end, is_active)
-     VALUES (?, ?, ?, ?, ?, ?, 1)`
-  ).bind(p.code, p.name, p.category, p.defaultPoints,
+       (code, name, category, default_points, gender_check, default_start, default_end, is_active)
+     VALUES (?, ?, ?, ?, ?, ?, ?, 1)`
+  ).bind(p.code, p.name, p.category, p.defaultPoints, p.genderCheck ? 1 : 0,
          p.defaultStart || null, p.defaultEnd || null).run();
 }
 
 export async function updateProgram(db, programId, p) {
   return await db.prepare(
     `UPDATE programs
-     SET name = ?, default_points = ?, default_start = ?, default_end = ?
+     SET name = ?, default_points = ?, gender_check = ?, default_start = ?, default_end = ?
      WHERE program_id = ?`
-  ).bind(p.name, p.defaultPoints, p.defaultStart || null, p.defaultEnd || null, programId).run();
+  ).bind(p.name, p.defaultPoints, p.genderCheck ? 1 : 0,
+         p.defaultStart || null, p.defaultEnd || null, programId).run();
 }
 
 // Soft delete: hides the task from pickers but keeps existing sessions intact

@@ -103,6 +103,21 @@ test('aggregateMonthlyRows reports negative variance and zero excess below goal'
   assert.equal(summary.points_above_goal, 0);
 });
 
+test('gender-checked tasks deduct two points only for female employees', () => {
+  const rows = [
+    { ...session(1, '2026-01-02', 'completed', 5), gender_check: 1, employee_gender: 'female' },
+    { ...session(2, '2026-01-03', 'scheduled', 5), gender_check: 1, employee_gender: 'male' },
+    { ...session(3, '2026-01-04', 'completed', 5), gender_check: 1, employee_gender: null },
+    { ...session(4, '2026-01-05', 'completed', 5), gender_check: 0, employee_gender: 'female' },
+  ];
+  const [summary] = aggregateMonthlyRows(rows);
+
+  assert.equal(summary.completed_points, 13);
+  assert.equal(summary.potential_points, 18);
+  assert.equal(summary.total_sessions, 4);
+  assert.equal(summary.completed_sessions, 3);
+});
+
 test('admin can reset a monthly override to the shared default', async () => {
   const statements = [];
   const env = {
@@ -236,6 +251,7 @@ test('monthly summary counts projected recurring work without inserting sessions
                   effective_from: '2026-11-02', effective_to: null,
                   program_code: 'TASK', program_name: 'Weekly task', category: 'general',
                   first_name: 'Test', last_name: 'Employee', employee_email: 'test@example.com',
+                  employee_gender: 'female', gender_check: 1,
                 }] };
               }
               return { results: [] };
@@ -250,7 +266,7 @@ test('monthly summary counts projected recurring work without inserting sessions
   const [summary] = await getMonthlySummary(db, 2026, 11);
   assert.equal(summary.scheduled_sessions, 5);
   assert.equal(summary.total_sessions, 5);
-  assert.equal(summary.potential_points, 10);
+  assert.equal(summary.potential_points, 0);
   assert.equal(summary.completed_sessions, 0);
   assert.equal(writeCount, 0);
 });

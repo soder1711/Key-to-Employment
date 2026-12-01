@@ -10,6 +10,7 @@ CREATE TABLE IF NOT EXISTS programs (
     name           TEXT NOT NULL,
     category       TEXT NOT NULL DEFAULT 'general',
     default_points DECIMAL(5,2) NOT NULL DEFAULT 1.00,
+    gender_check   INTEGER NOT NULL DEFAULT 0 CHECK (gender_check IN (0, 1)),
     default_start  TEXT,
     default_end    TEXT,
     is_active      INTEGER NOT NULL DEFAULT 1,

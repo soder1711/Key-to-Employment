@@ -38,7 +38,7 @@ const SESSION_SELECT = `
          s.template_id, s.template_date, s.recurring_series_id, s.recurrence_date,
          (SELECT json_group_array(json_object(
             'employee_id', oa.employee_id, 'first_name', ae.first_name,
-            'last_name', ae.last_name, 'email', ae.email))
+            'last_name', ae.last_name, 'email', ae.email, 'gender', ae.gender))
           FROM schedule_occurrence_assignments oa
           JOIN employees ae ON ae.employee_id = oa.employee_id
           WHERE (s.recurring_series_id IS NOT NULL
@@ -49,7 +49,8 @@ const SESSION_SELECT = `
          rs.ended_from AS series_ended_from,
          p.code AS program_code, p.name AS program_name, p.category,
          p.is_active AS program_is_active, p.default_points AS program_default_points,
-         e.first_name, e.last_name, e.email AS employee_email
+         p.gender_check, e.first_name, e.last_name, e.email AS employee_email,
+         e.gender AS employee_gender
   FROM schedule_sessions s
   JOIN programs p ON p.program_id = s.program_id
   LEFT JOIN employees e ON e.employee_id = s.employee_id
@@ -60,7 +61,7 @@ function addSessionAssignees(row) {
     .filter(person => person.employee_id != null);
   const assignees = explicit.length ? explicit : row.employee_id == null ? [] : [{
     employee_id: row.employee_id, first_name: row.first_name,
-    last_name: row.last_name, email: row.employee_email,
+    last_name: row.last_name, email: row.employee_email, gender: row.employee_gender,
   }];
   return {
     ...row,
@@ -95,7 +96,7 @@ export async function getSessionsBetween(db, startDate, endDate, employeeId = nu
 async function getRecurringAssignmentMap(db, startDate, endDate) {
   const { results } = await db.prepare(`
     SELECT oa.recurring_series_id, oa.occurrence_date, oa.employee_id,
-           e.first_name, e.last_name, e.email AS employee_email
+           e.first_name, e.last_name, e.email AS employee_email, e.gender
     FROM schedule_occurrence_assignments oa
     JOIN employees e ON e.employee_id = oa.employee_id
     WHERE oa.recurring_series_id IS NOT NULL
@@ -113,7 +114,7 @@ async function getRecurringAssignmentMap(db, startDate, endDate) {
     const key = `${row.recurring_series_id}:${row.occurrence_date}`;
     const list = assignments.get(key) || [];
     list.push({ employee_id: row.employee_id, first_name: row.first_name,
-      last_name: row.last_name, email: row.employee_email });
+      last_name: row.last_name, email: row.employee_email, gender: row.gender });
     assignments.set(key, list);
   }
   return assignments;
@@ -124,7 +125,7 @@ function attachRecurringAssignees(occurrences, assignments) {
     const assignees = assignments.get(`${row.recurring_series_id}:${row.recurrence_date}`)
       || row.assignees || (row.employee_id == null ? [] : [{
         employee_id: row.employee_id, first_name: row.first_name,
-        last_name: row.last_name, email: row.employee_email,
+        last_name: row.last_name, email: row.employee_email, gender: row.employee_gender,
       }]);
     return {
       ...row,
@@ -142,8 +143,9 @@ export async function getRecurringOccurrencesBetween(db, startDate, endDate, emp
     db.prepare(`
       SELECT v.*, v.series_id, rs.ended_from, p.code AS program_code, p.name AS program_name,
              p.category, p.is_active AS program_is_active,
-             p.default_points AS program_default_points,
-             e.first_name, e.last_name, e.email AS employee_email
+             p.default_points AS program_default_points, p.gender_check,
+             e.first_name, e.last_name, e.email AS employee_email,
+             e.gender AS employee_gender
       FROM recurring_schedule_versions v
       JOIN recurring_schedule_series rs ON rs.series_id = v.series_id
       LEFT JOIN programs p ON p.program_id = v.program_id
@@ -158,7 +160,8 @@ export async function getRecurringOccurrencesBetween(db, startDate, endDate, emp
                     rs.ended_from AS series_ended_from,
              p.code AS program_code, p.name AS program_name, p.category,
              p.is_active AS program_is_active, p.default_points AS program_default_points,
-             e.first_name, e.last_name, e.email AS employee_email
+             p.gender_check, e.first_name, e.last_name, e.email AS employee_email,
+             e.gender AS employee_gender
       FROM recurring_schedule_exceptions x
              JOIN recurring_schedule_series rs ON rs.series_id = x.series_id
       LEFT JOIN programs p ON p.program_id = x.program_id
@@ -182,8 +185,9 @@ export async function getRecurringOccurrenceByKey(db, seriesId, occurrenceDate) 
     db.prepare(`
       SELECT v.*, rs.ended_from, p.code AS program_code, p.name AS program_name,
              p.category, p.is_active AS program_is_active,
-             p.default_points AS program_default_points,
-             e.first_name, e.last_name, e.email AS employee_email
+             p.default_points AS program_default_points, p.gender_check,
+             e.first_name, e.last_name, e.email AS employee_email,
+             e.gender AS employee_gender
       FROM recurring_schedule_versions v
       JOIN recurring_schedule_series rs ON rs.series_id = v.series_id
       LEFT JOIN programs p ON p.program_id = v.program_id
@@ -198,7 +202,8 @@ export async function getRecurringOccurrenceByKey(db, seriesId, occurrenceDate) 
              rs.ended_from AS series_ended_from,
              p.code AS program_code, p.name AS program_name, p.category,
              p.is_active AS program_is_active, p.default_points AS program_default_points,
-             e.first_name, e.last_name, e.email AS employee_email
+             p.gender_check, e.first_name, e.last_name, e.email AS employee_email,
+             e.gender AS employee_gender
       FROM recurring_schedule_exceptions x
       JOIN recurring_schedule_series rs ON rs.series_id = x.series_id
       LEFT JOIN programs p ON p.program_id = x.program_id
@@ -269,7 +274,7 @@ export async function getRecurringTimetable(db, today = vietnamDateISO()) {
            v.start_date, v.end_date, v.effective_from,
            p.code AS program_code, p.name AS program_name, p.category,
            p.is_active AS program_is_active, p.default_points AS program_default_points,
-           e.first_name, e.last_name
+           p.gender_check, e.first_name, e.last_name, e.gender AS employee_gender
     FROM recurring_schedule_versions v
     JOIN recurring_schedule_series rs ON rs.series_id = v.series_id
     LEFT JOIN programs p ON p.program_id = v.program_id
