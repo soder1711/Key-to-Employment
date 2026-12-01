@@ -4,10 +4,11 @@
 
 This directory contains a vanilla ES-module Cloudflare Worker:
 
-- `src/index.js` routes requests and attaches CORS headers.
+- `src/index.js` handles CORS, public authentication routes, and protected-request authentication.
+- `src/routes/` contains feature-specific API route modules and the route dispatcher.
 - `src/auth.js` implements Google OAuth with state and PKCE.
 - `src/session.js` encrypts and parses session cookies with the Web Crypto API.
-- `src/api.js` validates API inputs and delegates to database functions.
+- `src/api.js` re-exports API handlers that validate inputs and delegate to database functions.
 - `src/db.js` contains parameterized D1 queries.
 - `wrangler.toml` defines the Worker and its D1 binding.
 
