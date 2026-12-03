@@ -2,6 +2,52 @@
 
 A small employee task and schedule portal built with a static frontend and a Cloudflare Worker API.
 
+## Presentation overview
+
+Task Portal gives employees and administrators one place to see weekly work, plan staff schedules, and review completed work. It is designed around scheduled work sessions: sessions have a task type, date and time, status, and point value, and can be assigned to one or more employees. Completed sessions feed the monthly and quarterly reports.
+
+### What users can do
+
+| Area | What it does |
+| --- | --- |
+| **My week** | Shows the signed-in employee's assigned tasks and scheduled sessions for the week, including status, due date or time, progress or points, and monthly progress toward the goal. |
+| **Weekly schedule** | Shows the dated schedule. Employees can view it; administrators can also switch to the recurring weekly timetable and manage its rules. |
+| **Planning board** | Displays the selected week's sessions by day and the people assigned to them. Administrators can create one-off sessions and assign or remove employees; multiple employees can share a session. |
+| **Monthly summary** | Compares completed points with the monthly goal, breaks activity into three parts of the month, and links totals to their underlying sessions. Administrators can set an employee-specific goal for a month or restore the shared default. |
+| **Quarterly report** | Administrators select an employee, year, and quarter to review monthly completed points, goals, and quarter totals, with links to the sessions behind the numbers. |
+| **History** | Lets signed-in users search schedule history by staff member, record, and date range, then browse the results by page. |
+| **Staff** | Administrators can review employee records, edit staff details, and deactivate or reactivate accounts. |
+| **Programmes** | Administrators can create or edit task types and their default category, points, and times, or hide a type from future selection. Existing sessions are retained. |
+
+### How the website works
+
+1. A user signs in with Google. The Cloudflare Worker verifies the session and determines whether the user is an employee or an administrator.
+2. The frontend requests the user's tasks and schedule from the Worker. The Worker checks permissions and reads or updates the Cloudflare D1 database; the browser does not connect directly to the database.
+3. Administrators define recurring work in the weekly timetable and assign people to dated occurrences in the planning board. They can also add one-off sessions. Employees see their assignments in **My week** and their dated schedule.
+4. Session status and credited points contribute to the monthly and quarterly reports. Clicking report totals opens the dated sessions behind them, making the figures traceable.
+
+```mermaid
+flowchart LR
+    Employee[Employee] --> Site[Website frontend]
+    Admin[Administrator] --> Site
+    Site -->|sign-in and feature requests| Worker[Cloudflare Worker API]
+    Worker -->|during Google sign-in| Google[Google OAuth]
+    Worker <-->|authorized reads and writes| DB[(Cloudflare D1)]
+    DB -->|sessions and assignments| Schedule[My week, weekly schedule, planning board]
+    DB -->|completed points and goals| Reports[Monthly and quarterly reports]
+    DB -->|dated records| History[Schedule history]
+```
+
+Read the diagram from left to right: employees and administrators use the website, which sends requests to the Worker. Google OAuth is used when signing in; the Worker checks the user's session and permissions for protected API requests. The two-way arrow between the Worker and D1 represents both reading data and saving changes. The arrows from D1 show where schedule, report, and history information appears in the website. Administrators see additional management controls, while employees use the employee views described above.
+
+The recurring timetable defines *when* a repeating session occurs; assignment, status, and notes belong to each *dated occurrence*. This lets administrators change one date without changing the recurring rule or other weeks. Access to management actions is enforced by the Worker, not just hidden in the interface.
+
+### Suggested presentation walkthrough
+
+For a quick report-only preview, run the local demo described in [Preview workload reports without OAuth](#preview-workload-reports-without-oauth). Open **Monthly summary**, compare an employee's completed points with the goal, and open a total to show the underlying sessions. Then open **Quarterly report** and change the employee, year, or quarter.
+
+The local demo uses sample data and only previews monthly and quarterly reports; it does not show the weekly schedule, planning board, staff directory, or live authentication. To present the complete workflow, use a configured deployment with an administrator account: show the **Weekly timetable**, move to **Planning board** to show dated assignments, and then follow the same work into **My week**, **Monthly summary**, and **Quarterly report**. Avoid displaying real employee information in a public presentation.
+
 ## Project layout
 
 - `frontend/` — static HTML, CSS, and browser JavaScript deployed to GitHub Pages.
