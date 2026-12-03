@@ -170,3 +170,7 @@ There is no framework or build step for the frontend. Node's built-in test runne
 - Review API routes and database bindings manually.
 - Smoke-test the localhost demo and, when available, authenticated behavior in a browser.
 - Inspect `git diff` and ensure local Wrangler state and credentials are not included.
+
+### AI use and human responsibility
+
+AI tools were used to assist with coding and troubleshooting; they did not determine project decisions. Meeting discussions and outcomes, requirements, project structure, architecture, and database design were determined by the project team. The team is responsible for reviewing and validating AI-assisted code and for all final project outcomes.
