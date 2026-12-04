@@ -312,6 +312,7 @@ test('Schedule matrix groups this week\'s timetable occurrences by date and mark
   assert.ok(html.includes('Tue 17 Nov'));
   assert.ok(html.includes('Morning task'));
   assert.ok(html.includes('09:00–10:00 · 3.0 pts'));
+  assert.ok(html.includes('class="timetable-session"'));
   assert.ok(html.includes('data-timetable-edit="8"'));
   assert.match(html, /data-occurrence-date="2026-11-16"[\s\S]*?Morning task[\s\S]*?09:00–10:00 · 3\.0/);
   assert.ok(html.includes('Ava Nguyen'));
@@ -326,7 +327,7 @@ test('Schedule matrix groups this week\'s timetable occurrences by date and mark
   run('currentUser = { isAdmin: false }; renderTimetableEntries()');
   const viewerHtml = elements.get('timetable-grid').innerHTML;
   assert.ok(viewerHtml.includes('Morning task'));
-  assert.ok(viewerHtml.includes('class="assignment-task read-only"'));
+  assert.ok(viewerHtml.includes('class="timetable-session read-only"'));
   assert.ok(!viewerHtml.includes('data-timetable-edit'));
   assert.ok(!viewerHtml.includes('data-timetable-add'));
   assert.ok(!viewerHtml.includes('ava@example.test'));

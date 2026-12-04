@@ -369,16 +369,16 @@ function renderScheduleAssignmentMatrix() {
       const statusClass = occurrence.status === 'cancelled' ? ' cancelled' : '';
       const tag = interactive ? 'button' : 'span';
       html += `<th class="assignment-slot-head${statusClass}" title="${escapeHtml(occurrence.program_name)} · ${fmtTime(occurrence.start_time)} · ${Number(occurrence.points).toFixed(1)} ${t('unit.pts')}">
-        <${tag} ${interactive ? `type="button" data-timetable-edit="${occurrence.recurring_series_id}"
+        <${tag} ${interactive ? `type="button" class="timetable-session" data-timetable-edit="${occurrence.recurring_series_id}"
           data-occurrence-date="${occurrence.recurrence_date || occurrence.session_date}"
           aria-label="${escapeHtml(t('schedule.openSession', {
             program: occurrence.program_name, status: t(`status.${occurrence.status}`),
             date: fmtCellDate(occurrence.session_date),
             time: fmtTimeRange(occurrence.start_time, occurrence.end_time),
             points: Number(occurrence.points).toFixed(1), unit: t('unit.pts'),
-          }))}" title="${escapeHtml(t('schedule.timetableEdit'))}"` : 'class="assignment-task read-only"'}>
-          <span>${escapeHtml(occurrence.program_name)}</span>
-          <span>${escapeHtml(fmtTimeRange(occurrence.start_time, occurrence.end_time))} · ${Number(occurrence.points).toFixed(1)} ${escapeHtml(t('unit.pts'))}</span>
+          }))}" title="${escapeHtml(t('schedule.timetableEdit'))}"` : 'class="timetable-session read-only"'}>
+          <span class="timetable-session-program">${escapeHtml(occurrence.program_name)}</span>
+          <span class="timetable-session-meta">${escapeHtml(fmtTimeRange(occurrence.start_time, occurrence.end_time))} · ${Number(occurrence.points).toFixed(1)} ${escapeHtml(t('unit.pts'))}</span>
           ${scheduleBadge(occurrence)}
         </${tag}>
       </th>`;

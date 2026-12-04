@@ -516,12 +516,20 @@ button { font-family: inherit; }
 .assignment-day-head > span { display: block; margin-bottom: 0.35rem; color: var(--blue-700); }
 .assignment-day-head .add-task-btn { font-size: 0.72rem; padding: 3px 5px; }
 .assignment-slot-head { min-width: 0; padding: 0.45rem; vertical-align: top; background: #fff; overflow-wrap: anywhere; }
-.assignment-slot-head > span { display: block; margin-top: 0.2rem; color: var(--muted); font-size: 0.72rem; font-weight: 500; }
 .assignment-slot-head.cancelled, .assignment-cell.cancelled { opacity: 0.55; }
-.assignment-task { border: 0; background: none; padding: 0; color: var(--ink); font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
-.assignment-task:hover { color: var(--blue-700); text-decoration: underline; }
-.assignment-task.read-only { cursor: default; }
-.assignment-task.read-only:hover { color: var(--ink); text-decoration: none; }
+.timetable-session {
+  display: flex; width: 100%; min-height: 76px; flex-direction: column; align-items: flex-start;
+  justify-content: center; gap: 0.3rem; padding: 0.55rem 0.65rem;
+  border: 1px solid #bfdbfe; border-left: 3px solid var(--blue-600); border-radius: 8px;
+  background: #eff6ff; color: var(--ink); font: inherit; text-align: left;
+  overflow-wrap: anywhere;
+}
+button.timetable-session { cursor: pointer; }
+button.timetable-session:hover { border-color: #93c5fd; background: #dbeafe; }
+button.timetable-session:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+.timetable-session.read-only { cursor: default; }
+.timetable-session-program { font-weight: 700; line-height: 1.25; }
+.timetable-session-meta { color: var(--muted); font-size: 0.75rem; font-weight: 500; line-height: 1.25; }
 .assignment-cell { min-width: 0; height: 42px; text-align: center; vertical-align: middle; overflow-wrap: anywhere; }
 .assignment-mark { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #dcfce7; color: #15803d; font-weight: 800; }
 .assignment-empty { color: #cbd5e1; }
