@@ -32,7 +32,7 @@ It centralises weekly work planning and completion tracking in one place. Employ
 
 Detailed authentication flow: [authentication-flow.md](authentication-flow.md) — browser → Worker → Google OAuth → D1 → session cookie → API requests.
 
-**Simplier diagram:**
+### Diagram
 
 ```mermaid
 flowchart LR
@@ -45,12 +45,22 @@ flowchart LR
     DB -->|completed points and goals| Reports[Monthly and quarterly reports]
     DB -->|dated records| History[Schedule history]
 ```
+### API flow
+
+1. Unauthenticated → `/auth/google`
+2. Google callback `/auth/google/callback` → encrypted session cookie
+3. Authenticated requests use cookie for tasks/schedule
+4. Admin-only routes for task/schedule management
+
+> The Worker restricts CORS to `FRONTEND_URL`, and authorization is enforced by the Worker rather than the frontend.
+
+### Security & distinctions
 
 - Worker enforces access on management actions (not just UI-hidden)
 - Recurring timetable = when; assignment/status/notes belong to each dated occurrence
 - CORS restricted to FRONTEND_URL
 
-### Suggested presentation walkthrough
+## Suggested presentation walkthrough
 
 Reports-only preview: `node frontend/dev-server.mjs` → `http://127.0.0.1:4173/?demo=1`. Monthly/quarterly reports only, sample data, no auth.
 
@@ -65,14 +75,6 @@ Full workflow (configured deployment + admin account): **Weekly timetable** → 
 - [doc/index.html](doc/index.html) — Generated interactive API documentation
 - `.github/workflows/` — frontend + Worker GitHub Actions deploys
 
-## How it works
-
-1. Unauthenticated → `/auth/google`
-2. Google callback `/auth/google/callback` → encrypted session cookie
-3. Authenticated requests use cookie for tasks/schedule
-4. Admin-only routes for task/schedule management
-
-> The Worker restricts CORS to `FRONTEND_URL`, and authorization is enforced by the Worker rather than the frontend.
 
 ## Weekly timetable
 
