@@ -104,6 +104,7 @@ function switchView(view) {
   if (showSchedule) {
     if (!scheduleLoaded) {
       scheduleWeekStart = mondayOf();
+      scheduleViewMode = currentUser?.isAdmin ? 'timetable' : 'dated';
       scheduleLoaded = true;
     }
     loadSchedule();
@@ -112,11 +113,14 @@ function switchView(view) {
 
 function loadSchedule() {
   const isAdmin = currentUser?.isAdmin;
-  setScheduleMode(isAdmin ? scheduleViewMode : 'dated', false);
-  document.getElementById('schedule-mode-switch').style.display = isAdmin ? 'flex' : 'none';
+  setScheduleMode(scheduleViewMode, false);
+  document.getElementById('schedule-mode-switch').style.display = currentUser ? 'flex' : 'none';
   document.getElementById('schedule-tools').style.display = isAdmin ? 'block' : 'none';
   document.getElementById('schedule-template-disable').style.display =
     isAdmin && weeklyTimetableEnabled ? 'inline-block' : 'none';
+  document.getElementById('schedule-series-tools').style.display = isAdmin ? 'block' : 'none';
+  document.getElementById('schedule-timetable-hint').textContent =
+    t(isAdmin ? 'schedule.timetableHint' : 'schedule.timetableViewerHint');
   document.getElementById('admin-schedule-hint').textContent =
     t(isAdmin ? 'schedule.adminHint' : 'schedule.viewerHint');
   document.getElementById('admin-schedule-hint').style.display = 'block';
@@ -192,7 +196,10 @@ async function loadAdminSchedule() {
     sessionById = new Map(data.sessions.map(s => [s.session_id, s]));
     sessionByOccurrence = new Map(data.sessions.filter(s => s.is_recurring)
       .map(s => [`${s.recurring_series_id}:${s.recurrence_date || s.session_date}`, s]));
-    if (scheduleViewMode === 'timetable') await loadTimetableEditor();
+    if (scheduleViewMode === 'timetable') {
+      if (currentUser?.isAdmin) await loadTimetableEditor();
+      else renderTimetableEntries();
+    }
 
     document.getElementById('schedule-week-label').textContent =
       `${fmtShort(data.dates[0])} – ${fmtShort(data.dates[6])}`;
@@ -271,9 +278,9 @@ function renderScheduleGrid(columns, employees, entries, timetable = false) {
 }
 
 function setScheduleMode(mode, reload = true) {
-  scheduleViewMode = currentUser?.isAdmin && mode === 'timetable' ? 'timetable' : 'dated';
+  scheduleViewMode = mode === 'timetable' ? 'timetable' : 'dated';
   const timetable = scheduleViewMode === 'timetable';
-  document.getElementById('schedule-mode-switch').style.display = currentUser?.isAdmin ? 'flex' : 'none';
+  document.getElementById('schedule-mode-switch').style.display = currentUser ? 'flex' : 'none';
   document.getElementById('dated-schedule-panel').style.display = timetable ? 'none' : 'block';
   document.getElementById('timetable-editor').style.display = timetable ? 'block' : 'none';
   document.querySelector('.container').classList.toggle('schedule-workspace',
@@ -289,6 +296,10 @@ function setScheduleMode(mode, reload = true) {
 async function loadTimetableEditor() {
   const error = document.getElementById('timetable-editor-error');
   error.style.display = 'none';
+  if (!currentUser?.isAdmin) {
+    renderTimetableEntries();
+    return;
+  }
   try {
     await loadRecurringEntries();
     renderTimetableEntries();
@@ -320,6 +331,7 @@ function renderTimetableEntries(targetId = 'timetable-grid') {
 }
 
 function renderScheduleAssignmentMatrix() {
+  const interactive = currentUser?.isAdmin;
   const dates = Array.from({ length: 7 }, (_, index) => shiftISO(scheduleWeekStart, index));
   const occurrences = [...sessionByOccurrence.values()]
     .filter(session => session.session_date >= dates[0] && session.session_date <= dates[6])
@@ -344,7 +356,7 @@ function renderScheduleAssignmentMatrix() {
     const date = new Date(`${day.date}T00:00:00Z`);
     html += `<th class="assignment-day-head${day.weekday === 0 || day.weekday === 6 ? ' weekend' : ''}" colspan="${colspan(day)}">
       <span>${escapeHtml(dayName(day.weekday))} ${date.getUTCDate()} ${escapeHtml(monthName(date.getUTCMonth()))}</span>
-      <button type="button" class="add-task-btn" data-timetable-add="${day.weekday}">${escapeHtml(t('schedule.createEntry'))}</button>
+      ${interactive ? `<button type="button" class="add-task-btn" data-timetable-add="${day.weekday}">${escapeHtml(t('schedule.createEntry'))}</button>` : ''}
     </th>`;
   }
   html += `<th class="pts-head" rowspan="2">${escapeHtml(t('plan.pointsTotal'))}</th></tr><tr>`;
@@ -355,20 +367,20 @@ function renderScheduleAssignmentMatrix() {
     }
     for (const occurrence of day.occurrences) {
       const statusClass = occurrence.status === 'cancelled' ? ' cancelled' : '';
+      const tag = interactive ? 'button' : 'span';
       html += `<th class="assignment-slot-head${statusClass}" title="${escapeHtml(occurrence.program_name)} · ${fmtTime(occurrence.start_time)} · ${Number(occurrence.points).toFixed(1)} ${t('unit.pts')}">
-        <button type="button" class="assignment-task" data-timetable-edit="${occurrence.recurring_series_id}"
+        <${tag} ${interactive ? `type="button" data-timetable-edit="${occurrence.recurring_series_id}"
           data-occurrence-date="${occurrence.recurrence_date || occurrence.session_date}"
           aria-label="${escapeHtml(t('schedule.openSession', {
             program: occurrence.program_name, status: t(`status.${occurrence.status}`),
             date: fmtCellDate(occurrence.session_date),
             time: fmtTimeRange(occurrence.start_time, occurrence.end_time),
             points: Number(occurrence.points).toFixed(1), unit: t('unit.pts'),
-          }))}"
-          title="${escapeHtml(t('schedule.timetableEdit'))}">
+          }))}" title="${escapeHtml(t('schedule.timetableEdit'))}"` : 'class="assignment-task read-only"'}>
           <span>${escapeHtml(occurrence.program_name)}</span>
           <span>${escapeHtml(fmtTimeRange(occurrence.start_time, occurrence.end_time))} · ${Number(occurrence.points).toFixed(1)} ${escapeHtml(t('unit.pts'))}</span>
           ${scheduleBadge(occurrence)}
-        </button>
+        </${tag}>
       </th>`;
     }
   }
@@ -378,7 +390,7 @@ function renderScheduleAssignmentMatrix() {
     const name = employeeId === null ? t('person.unassigned') :
       `${employee.first_name || ''} ${employee.last_name || ''}`.trim() || t('modal.employee', { id: employeeId });
     let points = 0;
-    html += `<tr><td class="sticky-col ${employeeId === null ? 'unassigned' : 'emp-cell'}" title="${escapeHtml(employee.email || '')}">${escapeHtml(name)}</td>`;
+    html += `<tr><td class="sticky-col ${employeeId === null ? 'unassigned' : 'emp-cell'}"${interactive ? ` title="${escapeHtml(employee.email || '')}"` : ''}>${escapeHtml(name)}</td>`;
     for (const day of days) {
       if (!day.occurrences.length) {
         html += `<td class="assignment-cell empty-slot" data-label="${escapeHtml(dayName(day.weekday))} ${day.date}"></td>`;

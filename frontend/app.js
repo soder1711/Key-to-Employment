@@ -372,6 +372,7 @@ document.getElementById('plan-days').addEventListener('click', (e) => {
 });
 
 function handleTimetableGridClick(event) {
+  if (!currentUser?.isAdmin) return;
   const addButton = event.target.closest('[data-timetable-add]');
   if (addButton) {
     openRuleModal(Number(addButton.dataset.timetableAdd));

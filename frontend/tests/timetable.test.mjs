@@ -236,16 +236,40 @@ test('viewer plan board is read-only and cannot submit assignments', async () =>
   assert.equal(requestCount, 0);
 });
 
-test('mode switch isolates timetable from dated navigation and gates employees', () => {
+test('employees start in dated mode and can switch to the read-only timetable', async () => {
+  const { elements, context, run } = fixture();
+  const requests = [];
+  context.api = async path => {
+    requests.push(path);
+    return { ok: true, json: async () => ({
+      weekStart: '2026-11-16',
+      dates: ['2026-11-16', '2026-11-17', '2026-11-18', '2026-11-19', '2026-11-20', '2026-11-21', '2026-11-22'],
+      sessions: [], employees: [], programs: [], weeklyTimetableEnabled: true,
+    }) };
+  };
+  run("currentUser = { isAdmin: false }; scheduleLoaded = false; switchView('schedule')");
+  await new Promise(resolve => setTimeout(resolve, 0));
+
+  assert.equal(elements.get('dated-schedule-panel').style.display, 'block');
+  assert.equal(elements.get('timetable-editor').style.display, 'none');
+  assert.equal(elements.get('schedule-mode-switch').style.display, 'flex');
+  assert.equal(elements.get('schedule-mode-dated').attributes.get('aria-pressed'), 'true');
+  assert.equal(requests.length, 1);
+  assert.match(requests[0], /^\/api\/admin\/schedule\?start=/);
+
+  run("setScheduleMode('timetable')");
+  assert.equal(elements.get('dated-schedule-panel').style.display, 'none');
+  assert.equal(elements.get('timetable-editor').style.display, 'block');
+  assert.equal(elements.get('schedule-mode-timetable').attributes.get('aria-pressed'), 'true');
+  assert.equal(requests.length, 1, 'employees do not fetch the admin-only recurring-rules endpoint');
+});
+
+test('admins can switch to the timetable view', () => {
   const { elements, run } = fixture();
   run("currentUser = { isAdmin: true }; setScheduleMode('timetable', false)");
   assert.equal(elements.get('dated-schedule-panel').style.display, 'none');
   assert.equal(elements.get('timetable-editor').style.display, 'block');
   assert.equal(elements.get('schedule-mode-timetable').attributes.get('aria-pressed'), 'true');
-  run("currentUser = { isAdmin: false }; setScheduleMode('timetable', false)");
-  assert.equal(elements.get('timetable-editor').style.display, 'none');
-  assert.equal(elements.get('dated-schedule-panel').style.display, 'block');
-  assert.equal(elements.get('schedule-mode-switch').style.display, 'none');
 });
 
 test('timetable groups rules by weekday, sorts entries, and escapes task names', () => {
@@ -298,6 +322,14 @@ test('Schedule matrix groups this week\'s timetable occurrences by date and mark
   assert.ok(html.includes('3.0</td>'));
   assert.ok(html.includes('4.0</td>'));
   assert.equal((html.match(/class="assignment-cell assigned/g) || []).length, 2);
+
+  run('currentUser = { isAdmin: false }; renderTimetableEntries()');
+  const viewerHtml = elements.get('timetable-grid').innerHTML;
+  assert.ok(viewerHtml.includes('Morning task'));
+  assert.ok(viewerHtml.includes('class="assignment-task read-only"'));
+  assert.ok(!viewerHtml.includes('data-timetable-edit'));
+  assert.ok(!viewerHtml.includes('data-timetable-add'));
+  assert.ok(!viewerHtml.includes('ava@example.test'));
 });
 
 test('shared grid retains dated totals and puts recurring definitions under unassigned', () => {

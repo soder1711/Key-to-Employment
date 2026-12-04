@@ -123,10 +123,10 @@
         </div>
         </div>
         <div id="timetable-editor" style="display:none;">
-          <p class="hint" data-i18n="schedule.timetableHint">Recurring programme sessions have no default assignee. Edit them in the Planning board.</p>
+          <p id="schedule-timetable-hint" class="hint" data-i18n="schedule.timetableHint">Weekly assignment matrix: each column is a recurring programme session and each row is a staff member.</p>
           <div class="grid-scroll"><table id="timetable-grid" class="sched-grid assignment-matrix"></table></div>
           <p id="timetable-editor-error" class="error" style="display:none;" role="alert"></p>
-          <details class="schedule-tools">
+          <details id="schedule-series-tools" class="schedule-tools" style="display:none;">
             <summary data-i18n="schedule.seriesTools">Series management</summary>
             <button id="schedule-template-disable" class="btn danger small" style="display:none;" data-i18n="schedule.templateDisable">Stop weekly timetable</button>
           </details>

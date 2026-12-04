@@ -520,6 +520,8 @@ button { font-family: inherit; }
 .assignment-slot-head.cancelled, .assignment-cell.cancelled { opacity: 0.55; }
 .assignment-task { border: 0; background: none; padding: 0; color: var(--ink); font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
 .assignment-task:hover { color: var(--blue-700); text-decoration: underline; }
+.assignment-task.read-only { cursor: default; }
+.assignment-task.read-only:hover { color: var(--ink); text-decoration: none; }
 .assignment-cell { min-width: 0; height: 42px; text-align: center; vertical-align: middle; overflow-wrap: anywhere; }
 .assignment-mark { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #dcfce7; color: #15803d; font-weight: 800; }
 .assignment-empty { color: #cbd5e1; }
