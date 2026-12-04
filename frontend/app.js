@@ -577,25 +577,6 @@ document.querySelectorAll('#session-actions [data-status]').forEach(b => {
   });
 });
 
-// Delete only the clicked day
-document.getElementById('session-delete').addEventListener('click', async () => {
-  if (!currentSession) return;
-  if (currentSession.is_recurring) {
-    const change = await requestScheduleChange({ title: t('action.deleteDay'), summary: currentSession.program_name,
-      scope: 'occurrence', occurrenceDate: currentSession.session_date });
-    if (!change) return;
-  } else if (!await confirmAction(t('confirm.deleteDay'))) return;
-  const body = currentSession.is_recurring
-    ? recurringSessionPayload(currentSession)
-    : { sessionId: currentSession.session_id };
-  const res = await api('/api/admin/schedule/delete', {
-    method: 'POST',
-    body: JSON.stringify(body),
-  });
-  if (res.ok) { closeModal(); refreshScheduleViews(); }
-  else await showNotice(t('err.deleteFailed'));
-});
-
 document.getElementById('session-end-series').addEventListener('click', async () => {
   if (!currentSession?.is_recurring) return;
   const recurrenceDate = currentSession.recurrence_date || currentSession.session_date;

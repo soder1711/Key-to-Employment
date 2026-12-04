@@ -802,12 +802,10 @@ button { font-family: inherit; }
 .occurrence-notes-footer { display: flex; justify-content: flex-end; margin-top: 0.5rem; }
 .session-action-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; }
 .session-action-buttons .btn { width: 100%; min-height: 2.6rem; padding: 0.45rem 0.55rem; border-radius: 9px; }
-.session-action-buttons .session-action-cancel,
-.session-action-buttons .session-action-delete {
+.session-action-buttons .session-action-cancel {
   border: 1px solid #fecaca; background: #fff; color: #b91c1c;
 }
-.session-action-buttons .session-action-cancel:hover,
-.session-action-buttons .session-action-delete:hover { background: #fef2f2; }
+.session-action-buttons .session-action-cancel:hover { background: #fef2f2; }
 .btn.danger { background: #dc2626; }
 .btn.danger:hover { background: #b91c1c; }
 .modal-context {
