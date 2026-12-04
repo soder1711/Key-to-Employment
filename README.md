@@ -179,3 +179,12 @@ No build step for frontend. Tests:
 - AI assisted coding/troubleshooting; project team made decisions.
 - Meeting discussions and outcomes, requirements, project structure, architecture, and database design were determined by the project team. 
 - AI-assisted code and owns final outcomes.
+
+
+## Rating
+
+Lecturers and clients, please rate our work here!
+
+![alt text](qrcode_docs.google.com.png)
+
+Thank you for listening!
