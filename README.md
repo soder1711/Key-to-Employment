@@ -18,7 +18,9 @@ It centralises weekly work planning and completion tracking in one place. Employ
 - **Weekly schedule** — dated schedule; admins switch to recurring timetable and manage rules
 - **Planning board** — week's sessions by day + assignees; admins create one-off sessions, assign/remove employees; multiple employees per session
 - **Monthly summary** — completed points vs monthly goal; three parts of month; totals link to sessions; admins set employee-month goals or restore default
+  - ![Monthly summary demo](../frontend/docs/monthly-summary-demo.png)
 - **Quarterly report** — admins select employee, year, quarter; monthly points, goals, quarter totals; trace to sessions
+  - ![Quarterly report demo](../frontend/docs/quarterly-report-demo.png)
 - **History** — search staff/record/date range; paginated results
 - **Staff** — admins review/edit employee records; deactivate/reactivate accounts
 - **Programmes** — admins create/edit task types (category, points, times); hide types; existing sessions retained
