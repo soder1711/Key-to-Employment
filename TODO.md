@@ -7,7 +7,7 @@ The project must include appropriate UX and UI design work.
 Requirements include:
 
 - [ ] Wireframes, mock-ups, and UI designs must be created according to the project requirements.
-- [ ] HTML and CSS must be professionally implemented and validated.
+- [~] HTML and CSS must be professionally implemented and validated.
 
 ---
 
@@ -55,17 +55,17 @@ The project's `README.md` file must contain the relevant project information des
 
 At minimum, it must include:
 
-* **The idea and target audience of the application**
-* **The application's main features and functionality**
-* **Instructions for testing the application and finding all its features**
+- [x] **The idea and target audience of the application**
+- [x] **The application's main features and functionality**
+- [x] **Instructions for testing the application and finding all its features**
 
 In addition, following the [GitHub README guidelines](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes), your `README.md` should explain:
 
-* **What the project does**
-* **Why the project is useful**
-* **How users can get started with the project**
+- [x] **What the project does**
+- [x] **Why the project is useful**
+- [x] **How users can get started with the project**
 
-The "getting started" section should include installation and setup instructions for users who want to run the application locally.
+- [x] The "getting started" section should include installation and setup instructions for users who want to run the application locally.
 
 ---
 
@@ -94,10 +94,10 @@ The lecturer may interview individual team members to confirm their understandin
 
 Your group must complete the following before submission:
 
-1. Publish a **GitHub release** for the completed project.
-2. Submit the link to the GitHub release.
-3. Ensure the application is published and available on the internet.
-4. Follow the official submission instructions.
+- [ ] Publish a **GitHub release** for the completed project.
+- [ ] Submit the link to the GitHub release.
+- [ ] Ensure the application is published and available on the internet.
+- [ ] Follow the official submission instructions.
 
 The final delivery deadline is **48 hours after session 16 ends**. Submit the release link through the designated LMS submission point. The README must link to the public application and make the supporting design, test, contribution, AI-use, and feedback evidence easy to find. Teachers must be able to access the feedback results.
 

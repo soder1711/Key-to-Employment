@@ -2,6 +2,16 @@
 
 Static HTML frontend + Cloudflare Worker API backed by Cloudflare D1. Employees and administrators view weekly work, plan schedules, and review completed work.
 
+## Who it is for
+
+**Employees** — view their own weekly tasks, schedules, points, and monthly progress against goals.
+
+**Administrators** — define the recurring weekly timetable, assign employees to dated sessions on the planning board, manage programmes (task types), set employee-month goals, review staff records, and run quarterly reports.
+
+## Why it is useful
+
+It centralises weekly work planning and completion tracking in one place. Employees always know what is due and how much they have earned; administrators get a single source of truth for scheduling, assignments, and reporting, with traceable links from monthly and quarterly totals back to the underlying sessions.
+
 ## Users & features
 
 - **My week** — signed-in employee's tasks/sessions for the week: status, due dates, points, monthly progress vs goal
@@ -20,6 +30,9 @@ Static HTML frontend + Cloudflare Worker API backed by Cloudflare D1. Employees 
 3. Admins define recurring timetable + assign people to dated occurrences (planning board); one-off sessions supported
 4. Session status/points feed monthly & quarterly reports; totals link to underlying sessions (traceable)
 
+Detailed authentication flow: [authentication-flow.md](authentication-flow.md) — browser → Worker → Google OAuth → D1 → session cookie → API requests.
+
+**Simplier diagram:**
 
 ```mermaid
 flowchart LR
