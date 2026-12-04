@@ -4,18 +4,18 @@
 - [x] Split frontend into multiple modules
 ## Task
 - [x] Editable individual tasks
-- [ ] More edit options:
+- [x] More edit options:
   - [x] Clone for other weekdays
   - [x] Add/remove multiple people per task
 - [x] Default clone week task to next week (not yearly repeated write)
 - [ ] Auto completed task on creation (completion can be unset later on) (?)
 - [x] Edit past points (log)
-- [ ] Unify edit behavior
-- [ ] Clear split, transition between weekly and timed sessions 
+- [x] Unify edit behavior
+- [x] Clear split, transition between weekly and timed sessions 
 ## Employee
-- [ ] Employee features:
+- [x] Employee features:
   - [x] Add new emp
-  - [ ] Gender
+  - [x] Gender
 # Main project requirements
 
 ## UX and UI Requirements
@@ -24,8 +24,8 @@ The project must include appropriate UX and UI design work.
 
 Requirements include:
 
-* Wireframes, mock-ups, and UI designs must be created according to the project requirements.
-* HTML and CSS must be professionally implemented and validated.
+- [ ] Wireframes, mock-ups, and UI designs must be created according to the project requirements.
+- [ ] HTML and CSS must be professionally implemented and validated.
 
 ---
 
@@ -33,12 +33,8 @@ Requirements include:
 
 Teams must follow good programming practices throughout the project.
 
-* Code must be professionally documented and commented where appropriate.
-- [x] The application must be published and accessible on the internet.
-
-Suitable hosting options may include:
-
-* (We used Github Pages + Cloudflare Workers)
+- [x] Code must be professionally documented and commented where appropriate. (apidoc, doc/)
+- [x] The application must be published and accessible on the internet. * (We used Github Pages + Cloudflare Workers)
 
 ---
 
@@ -68,16 +64,6 @@ The presentation should approximately cover:
 5. Instructions explaining how to test the application and locate all major features
 
 The testing instructions must also be included in the project's `README.md` file.
-
-## Presentation Format
-
-Instead of creating a PowerPoint presentation, you may include all of the required information in your project's `README.md` file and use this during your presentation.
-
-If you choose to use PowerPoint or another presentation tool, at minimum the following information must also appear in the `README.md` file:
-
-* The idea of the application and its target audience
-* The application's main features and functionality
-* Instructions explaining how to test the application and locate all major features
 
 ---
 
