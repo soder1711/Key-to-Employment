@@ -96,7 +96,7 @@ Your group must complete the following before submission:
 
 - [ ] Publish a **GitHub release** for the completed project.
 - [ ] Submit the link to the GitHub release.
-- [ ] Ensure the application is published and available on the internet.
+- [x] Ensure the application is published and available on the internet.
 - [ ] Follow the official submission instructions.
 
 The final delivery deadline is **48 hours after session 16 ends**. Submit the release link through the designated LMS submission point. The README must link to the public application and make the supporting design, test, contribution, AI-use, and feedback evidence easy to find. Teachers must be able to access the feedback results.
