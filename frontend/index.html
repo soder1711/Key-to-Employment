@@ -123,10 +123,10 @@
         </div>
         </div>
         <div id="timetable-editor" style="display:none;">
-          <p class="hint" data-i18n="schedule.timetableHint">Recurring programme sessions have no default assignee. Edit them in the Planning board.</p>
+          <p id="schedule-timetable-hint" class="hint" data-i18n="schedule.timetableHint">Weekly assignment matrix: each column is a recurring programme session and each row is a staff member.</p>
           <div class="grid-scroll"><table id="timetable-grid" class="sched-grid assignment-matrix"></table></div>
           <p id="timetable-editor-error" class="error" style="display:none;" role="alert"></p>
-          <details class="schedule-tools">
+          <details id="schedule-series-tools" class="schedule-tools" style="display:none;">
             <summary data-i18n="schedule.seriesTools">Series management</summary>
             <button id="schedule-template-disable" class="btn danger small" style="display:none;" data-i18n="schedule.templateDisable">Stop weekly timetable</button>
           </details>
@@ -422,7 +422,6 @@
           <button type="button" class="btn small" data-status="completed" data-i18n="action.complete">✓ Complete</button>
           <button type="button" class="btn small ghost" data-status="scheduled" data-i18n="action.reopen">↺ Reopen</button>
           <button type="button" class="btn small session-action-cancel" data-status="cancelled" data-i18n="action.cancel">✕ Cancel</button>
-          <button id="session-delete" type="button" class="btn small session-action-delete" data-i18n="action.deleteDay">Delete this day</button>
           <button id="session-end-series" type="button" class="btn small danger" style="display:none;" data-i18n="schedule.endSeries">End series from date</button>
         </div>
       </section>
