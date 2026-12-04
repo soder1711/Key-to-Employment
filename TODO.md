@@ -1,21 +1,3 @@
-~~todo: point calc fix, widen UI, review past materials, many per job (?)~~
-
-## Refactor
-- [x] Split frontend into multiple modules
-## Task
-- [x] Editable individual tasks
-- [x] More edit options:
-  - [x] Clone for other weekdays
-  - [x] Add/remove multiple people per task
-- [x] Default clone week task to next week (not yearly repeated write)
-- [ ] Auto completed task on creation (completion can be unset later on) (?)
-- [x] Edit past points (log)
-- [x] Unify edit behavior
-- [x] Clear split, transition between weekly and timed sessions 
-## Employee
-- [x] Employee features:
-  - [x] Add new emp
-  - [x] Gender
 # Main project requirements
 
 ## UX and UI Requirements
