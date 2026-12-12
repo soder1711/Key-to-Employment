@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Task Portal · interoffice memo</title>
+<meta name="claude:search" content="A poster for Task Portal, a weekly work planning and reporting tool, designed as a retro interoffice memo with a typewriter font, rubber stamps, sticky notes and a routing slip. Shows features, how it works and the architecture. Also known as a project one-pager.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --desk:#c9b79c; --paper:#fbf6e9; --ink:#23303b; --muted:#6b6a5e; --rule:#d9d2bd;
+  --blue:#2a5b8a; --red:#b3342b; --note:#ffe88a; --note2:#bfe3c9; --folder:#e5c987; --shadow:rgba(60,40,10,.28);
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --desk:#1d2024; --paper:#2a2c2e; --ink:#ece6d4; --muted:#a39e8c; --rule:#43443f;
+  --blue:#8db8e6; --red:#ef7b6f; --note:#8a7a2c; --note2:#3f6b50; --folder:#7b6431; --shadow:rgba(0,0,0,.5);}}
+:root[data-theme="dark"]{
+  --desk:#1d2024; --paper:#2a2c2e; --ink:#ece6d4; --muted:#a39e8c; --rule:#43443f;
+  --blue:#8db8e6; --red:#ef7b6f; --note:#8a7a2c; --note2:#3f6b50; --folder:#7b6431; --shadow:rgba(0,0,0,.5);}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--desk);color:var(--ink);font-family:'IBM Plex Sans',system-ui,sans-serif;padding:2rem 1rem;display:flex;justify-content:center;
+  background-image:radial-gradient(rgba(0,0,0,.06) 1px,transparent 1px);background-size:14px 14px}
+.sheet{position:relative;max-width:1100px;width:100%;background:var(--paper);padding:2.5rem 3rem 2rem 4.2rem;box-shadow:0 18px 40px var(--shadow);
+  background-image:linear-gradient(var(--rule) 1px,transparent 1px);background-size:100% 2rem;border-radius:3px}
+.sheet::before{content:"";position:absolute;left:1.5rem;top:0;bottom:0;width:2px;background:var(--red);opacity:.35}
+.holes{position:absolute;left:.55rem;top:0;bottom:0;display:flex;flex-direction:column;justify-content:space-evenly}
+.holes i{width:14px;height:14px;border-radius:50%;background:var(--desk);box-shadow:inset 0 2px 3px rgba(0,0,0,.4)}
+.mono{font-family:'IBM Plex Mono',monospace}
+.type{font-family:'Special Elite','Courier New',monospace}
+header{position:relative;background:var(--paper);padding-bottom:1rem;border-bottom:3px double var(--ink);margin-bottom:1.6rem}
+.kicker{letter-spacing:.3em;font-size:.75rem;color:var(--muted);text-transform:uppercase}
+h1{font-family:'Special Elite',monospace;font-size:3.4rem;line-height:1.05;margin:.2rem 0 .8rem;font-weight:400}
+h1 em{font-style:normal;color:var(--blue);border-bottom:4px solid var(--blue)}
+.memo{display:grid;grid-template-columns:auto 1fr;gap:.15rem .9rem;font-size:.92rem;background:var(--paper)}
+.memo b{font-family:'IBM Plex Mono',monospace;font-size:.78rem;letter-spacing:.08em;color:var(--muted)}
+.stamp{position:absolute;right:0;top:.2rem;transform:rotate(-8deg);border:3px solid var(--red);color:var(--red);padding:.35rem .9rem;
+  font-family:'Special Elite',monospace;font-size:1.25rem;letter-spacing:.12em;border-radius:6px;opacity:.85;text-align:center;line-height:1.2}
+.stamp small{display:block;font-size:.6rem;letter-spacing:.2em}
+.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:2rem}
+h2{font-family:'Special Elite',monospace;font-weight:400;font-size:1.35rem;margin-bottom:.7rem;background:var(--paper);display:inline-block;padding-right:.6rem}
+h2 span{color:var(--red)}
+section{margin-bottom:1.8rem}
+.ledger{list-style:none}
+.ledger li{display:grid;grid-template-columns:1.4rem 1fr;gap:.5rem;padding:.42rem 0;border-bottom:1px dotted var(--muted);font-size:.93rem;line-height:1.4;background:var(--paper)}
+.ledger .box{width:1.05rem;height:1.05rem;border:2px solid var(--ink);margin-top:.15rem;position:relative}
+.ledger .box::after{content:"✓";position:absolute;left:1px;top:-6px;color:var(--blue);font-weight:700;font-size:1.1rem}
+.ledger b{font-weight:600}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;padding-top:.4rem}
+.note{position:relative;padding:1.4rem .9rem .8rem;background:var(--note);color:#2b2616;box-shadow:3px 5px 10px var(--shadow);transform:rotate(-2deg);font-size:.8rem}
+.note:nth-child(2){background:var(--note2);transform:rotate(1.8deg);color:#16301f}
+.note::before{content:"";position:absolute;top:-10px;left:50%;width:15px;height:15px;border-radius:50%;background:var(--red);box-shadow:0 2px 3px var(--shadow);transform:translateX(-50%)}
+.note h3{font-family:'Special Elite',monospace;font-weight:400;font-size:1rem;margin-bottom:.4rem}
+.shot{height:64px;border:1.5px dashed currentColor;display:flex;align-items:center;justify-content:center;opacity:.75;margin-bottom:.4rem;font-family:'IBM Plex Mono',monospace;font-size:.7rem;
+  background:repeating-linear-gradient(45deg,transparent 0 6px,rgba(0,0,0,.06) 6px 12px)}
+.fine{font-size:.68rem;color:var(--muted);margin-top:.6rem;font-style:italic}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:.55rem 0 .55rem 2.6rem;font-size:.92rem;line-height:1.4;background:var(--paper)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:.45rem;width:1.8rem;height:1.8rem;border-radius:50%;border:2px solid var(--blue);color:var(--blue);
+  font-family:'Special Elite',monospace;display:flex;align-items:center;justify-content:center}
+.slip{margin-top:.6rem;padding:.6rem .9rem;border:1.5px dashed var(--blue);font-size:.78rem;background:var(--paper);color:var(--blue)}
+.route{background:var(--paper);border:2px solid var(--ink);padding:1rem;position:relative;margin-top:.3rem}
+.route::before{content:"INTEROFFICE ROUTING SLIP";position:absolute;top:-.7rem;left:.8rem;background:var(--paper);padding:0 .5rem;font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.14em}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.node{border:2px solid var(--ink);padding:.35rem .8rem;font-size:.8rem;font-weight:600;background:var(--paper);box-shadow:2px 2px 0 var(--ink)}
+.node.hot{background:var(--blue);color:var(--paper);border-color:var(--blue);box-shadow:2px 2px 0 var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .node.hot{color:#14202c}}
+:root[data-theme="dark"] .node.hot{color:#14202c}
+.down{text-align:center;font-family:'IBM Plex Mono',monospace;color:var(--muted);line-height:1.5}
+.cap{text-align:center;font-size:.7rem;color:var(--muted);margin-top:.6rem;font-family:'IBM Plex Mono',monospace}
+footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;border-top:3px double var(--ink);padding-top:1rem;font-size:.82rem}
+.tab{background:var(--folder);color:#2b2210;padding:.35rem 1rem;border-radius:8px 8px 0 0;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:.78rem}
+:root[data-theme="dark"] .tab{color:#f4e6c0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tab{color:#f4e6c0}}
+@media (max-width:850px){
+  .sheet{padding:1.8rem 1.3rem 1.5rem 2.6rem}.holes{display:none}.sheet::before{left:1.4rem}
+  .grid{grid-template-columns:1fr;gap:0}h1{font-size:2.4rem}.stamp{position:static;display:inline-block;margin-bottom:.8rem}
+}
+@media (max-width:480px){.notes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="sheet">
+  <div class="holes"><i></i><i></i><i></i></div>
+  <header>
+    <div class="stamp">FILED<small>TRACEABLE</small></div>
+    <div class="kicker">Interoffice memorandum</div>
+    <h1>Task <em>Portal</em></h1>
+    <div class="memo">
+      <b>TO:</b><span>Employees &amp; Admins</span>
+      <b>FROM:</b><span>The Planning Desk</span>
+      <b>RE:</b><span>Weekly work · planning · traceable reporting</span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div>
+      <section>
+        <h2><span>§1</span> What you get</h2>
+        <ul class="ledger">
+          <li><i class="box"></i><span><b>My week</b> — tasks, status, points &amp; monthly goal</span></li>
+          <li><i class="box"></i><span><b>Weekly schedule</b> — dated + recurring timetable (admin)</span></li>
+          <li><i class="box"></i><span><b>Planning board</b> — sessions by day, assign or remove staff, one-offs</span></li>
+          <li><i class="box"></i><span><b>Monthly summary</b> — points vs goal, 3 parts of the month, traced to sessions</span></li>
+          <li><i class="box"></i><span><b>Quarterly report</b> — employee/year/quarter, monthly points, traceable totals</span></li>
+          <li><i class="box"></i><span><b>History</b> — search by staff, record, date range</span></li>
+          <li><i class="box"></i><span><b>Staff &amp; programmes</b> — manage users, task types, points, hide types</span></li>
+        </ul>
+      </section>
+      <section>
+        <h2><span>§2</span> Exhibits</h2>
+        <div class="notes">
+          <div class="note"><h3>Exhibit A</h3><div class="shot">[ screenshot ]</div>Monthly summary<br>points · goal · sessions</div>
+          <div class="note"><h3>Exhibit B</h3><div class="shot">[ screenshot ]</div>Quarterly report<br>monthly points · totals</div>
+        </div>
+        <p class="fine">* placeholder images for demo</p>
+      </section>
+    </div>
+
+    <div>
+      <section>
+        <h2><span>§3</span> How it works</h2>
+        <ol class="steps">
+          <li><b>Google sign-in</b> → Worker verifies session &amp; role (employee/admin)</li>
+          <li><b>Frontend → Worker API</b> — permission checks, reads/writes to D1 (no direct browser-to-D1)</li>
+          <li><b>Admins</b> define the recurring timetable &amp; assign dated sessions + one-off support</li>
+          <li><b>Session status/points</b> feed monthly &amp; quarterly reports with traceable links</li>
+        </ol>
+        <div class="slip mono">🔐 browser → Worker → Google OAuth → D1 → session cookie → API requests</div>
+      </section>
+      <section>
+        <h2><span>§4</span> Architecture</h2>
+        <div class="route">
+          <div class="row"><span class="node">👤 Employee</span><span class="node">👑 Admin</span><span class="node">🌐 Frontend</span></div>
+          <div class="down">▼</div>
+          <div class="row"><span class="node hot">⚡ Cloudflare Worker API</span></div>
+          <div class="down">▲▼</div>
+          <div class="row"><span class="node hot">🗄️ Cloudflare D1</span></div>
+          <div class="down">▼</div>
+          <div class="row"><span class="node">📅 My week</span><span class="node">📋 Planning board</span><span class="node">📊 Reports</span></div>
+          <div class="cap">traceable sessions · assignments · monthly/quarterly totals</div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    <div><span class="tab">📁 authentication-flow.md</span> &nbsp;browser → Worker → Google OAuth → D1 → cookie → API</div>
+    <div class="type" style="color:var(--red);letter-spacing:.1em">SINGLE SOURCE OF TRUTH</div>
+  </footer>
+</main>
+</body>
+</html>
